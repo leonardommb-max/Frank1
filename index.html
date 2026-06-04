@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_89ec4d4add7e715f726d7a4e28eb8e57 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+<base target="_blank">
+    <title>Esquina Frankys - Mapa de Envíos | Arganda del Rey</title>
+    <meta name="description" content="Consulta las zonas de envío de Esquina Frankys en Arganda del Rey. Calcula la distancia real por carretera desde nuestro local en Plaza de la Alegría, 6.">
+    <meta name="keywords" content="hamburguesas, Esquina Frankys, Arganda del Rey, envío a domicilio, comida rápida, Madrid">
+    <meta name="author" content="Esquina Frankys">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/svgs/solid/burger.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="folium-map" id="map_89ec4d4add7e715f726d7a4e28eb8e57" ></div>
+<script>
+    
+    
+            var map_89ec4d4add7e715f726d7a4e28eb8e57 = L.map(
+                "map_89ec4d4add7e715f726d7a4e28eb8e57",
+                {
+                    center: [40.3097, -3.4487],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 17,
+  "zoomControl": true,
+  "preferCanvas": true,
+  "scrollWheelZoom": true,
+  "dragging": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+
+            
+
+        
+    
+            var tile_layer_f665cf7b69a598f4730df92ecbb94d0a = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f665cf7b69a598f4730df92ecbb94d0a.addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var tile_layer_f8062a3881ef5140fb8c4607b8064d12 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+  "options": {
+  "updateWhenZooming": false,
+  "updateWhenIdle": true,
+},
+}
+
+            );
+        
+    
+            var tile_layer_695b2b1837c60526d126fd57caa54b0b = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+  "options": {
+  "updateWhenZooming": false,
+  "updateWhenIdle": true,
+},
+}
+
+            );
+        
+    
+            var marker_42cfb39b138846aafd0fe5127d16633f = L.marker(
+                [40.3097, -3.4487],
+                {
+}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var icon_a7d6aaac4a6a0301461881a0e2e05bcb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "cutlery",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_28a9a5fe337c38adb0c47345df8395da = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_cefa08b74badb0f066f71a59f8a8d63f = $(`<div id="html_cefa08b74badb0f066f71a59f8a8d63f" style="width: 100.0%; height: 100.0%;"> <div style="font-family: Arial; text-align: center; min-width: 240px;">     <h3 style="color: #d32f2f; margin: 0; font-size: 18px;">🍔 ESQUINA FRANKYS</h3>     <p style="margin: 5px 0; font-weight: bold;">Plaza de la Alegría, 6, Local 3</p>     <p style="margin: 5px 0; color: #666; font-size: 12px;">28500 Arganda del Rey, Madrid</p>     <p style="margin: 5px 0; font-size: 12px; color: #4285F4;"><b>📞 918 74 76 47</b></p>     <hr style="margin: 8px 0;">     <p style="margin: 5px 0; font-size: 13px; color: #2e7d32;">         <b>📍 PUNTO DE RECOGIDA</b><br>         <span style="color: #d32f2f; font-size: 16px;">💰 ZONA 1 — Envío: 4,00 €</span>     </p> </div> </div>`)[0];
+                popup_28a9a5fe337c38adb0c47345df8395da.setContent(html_cefa08b74badb0f066f71a59f8a8d63f);
+            
+        
+
+        marker_42cfb39b138846aafd0fe5127d16633f.bindPopup(popup_28a9a5fe337c38adb0c47345df8395da)
+        ;
+
+        
+    
+    
+            marker_42cfb39b138846aafd0fe5127d16633f.bindTooltip(
+                `<div>
+                     🍔 ESQUINA FRANKYS — PUNTO DE RECOGIDA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_42cfb39b138846aafd0fe5127d16633f.setIcon(icon_a7d6aaac4a6a0301461881a0e2e05bcb);
+            
+    
+            var poly_line_7b2a4e67fec3ffcc977daeb145048eb3 = L.polyline(
+                [[40.3097, -3.4487], [40.3167, -3.4167]],
+                {"bubblingMouseEvents": true, "color": "#888", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#888", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var marker_7e6ab67659c7c14bac5349e495dc64a4 = L.marker(
+                [40.3167, -3.4167],
+                {
+}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var icon_9ce025eefa082e124b5bab51a6b6ceef = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_04b11a0802ed05825c5dc94c442649bc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_afdd0ac69e8c348b167ff10f8d0083e0 = $(`<div id="html_afdd0ac69e8c348b167ff10f8d0083e0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 220px;">         <h4 style="margin: 0; color: #333; font-size: 15px;">📍 La Poveda</h4>         <p style="margin: 4px 0; font-size: 12px;">📏 <b>~3.5 km</b> | ZONA 2</p>         <p style="margin: 4px 0; font-size: 14px; color: #d32f2f;">💰 <b>Envío: 5,00 €</b></p>         <div style="display: flex; gap: 6px; justify-content: center; margin-top: 8px;">             <a href="https://www.google.com/maps/dir/?api=1&origin=Plaza+Alegr%C3%ADa+6+Local+3+ESQUINA+FRANKYS+Arganda+del+Rey+Madrid&destination=La+Poveda,+Arganda+del+Rey,+Madrid&travelmode=driving" target="_blank" style="background: #4285F4; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; font-weight: bold;">🗺️ Maps</a>             <a href="https://waze.com/ul?ll=40.3167,-3.4167&navigate=yes" target="_blank" style="background: #05BE70; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; font-weight: bold;">🚗 Waze</a>         </div>     </div>     </div>`)[0];
+                popup_04b11a0802ed05825c5dc94c442649bc.setContent(html_afdd0ac69e8c348b167ff10f8d0083e0);
+            
+        
+
+        marker_7e6ab67659c7c14bac5349e495dc64a4.bindPopup(popup_04b11a0802ed05825c5dc94c442649bc)
+        ;
+
+        
+    
+    
+            marker_7e6ab67659c7c14bac5349e495dc64a4.bindTooltip(
+                `<div>
+                     📍 La Poveda
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7e6ab67659c7c14bac5349e495dc64a4.setIcon(icon_9ce025eefa082e124b5bab51a6b6ceef);
+            
+    
+            var poly_line_2cd7df1a26167c04b4362a288b1a54ac = L.polyline(
+                [[40.3097, -3.4487], [40.3333, -3.3833]],
+                {"bubblingMouseEvents": true, "color": "#888", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#888", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var marker_ec8cdc0c4597d47a8ad720942e4f5ac7 = L.marker(
+                [40.3333, -3.3833],
+                {
+}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var icon_9d9a7e57cf0e4f09d7bbc1f00fde29e6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bc7374906177fb57e73a8568c6fb674d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2e94b265abeada56404b7ee672ca4eb3 = $(`<div id="html_2e94b265abeada56404b7ee672ca4eb3" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 220px;">         <h4 style="margin: 0; color: #333; font-size: 15px;">📍 Campo Real</h4>         <p style="margin: 4px 0; font-size: 12px;">📏 <b>~9.5 km</b> | ZONA 5</p>         <p style="margin: 4px 0; font-size: 14px; color: #d32f2f;">💰 <b>Envío: 9,00 €</b></p>         <div style="display: flex; gap: 6px; justify-content: center; margin-top: 8px;">             <a href="https://www.google.com/maps/dir/?api=1&origin=Plaza+Alegr%C3%ADa+6+Local+3+ESQUINA+FRANKYS+Arganda+del+Rey+Madrid&destination=Campo+Real,+Madrid&travelmode=driving" target="_blank" style="background: #4285F4; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; font-weight: bold;">🗺️ Maps</a>             <a href="https://waze.com/ul?ll=40.3333,-3.3833&navigate=yes" target="_blank" style="background: #05BE70; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; font-weight: bold;">🚗 Waze</a>         </div>     </div>     </div>`)[0];
+                popup_bc7374906177fb57e73a8568c6fb674d.setContent(html_2e94b265abeada56404b7ee672ca4eb3);
+            
+        
+
+        marker_ec8cdc0c4597d47a8ad720942e4f5ac7.bindPopup(popup_bc7374906177fb57e73a8568c6fb674d)
+        ;
+
+        
+    
+    
+            marker_ec8cdc0c4597d47a8ad720942e4f5ac7.bindTooltip(
+                `<div>
+                     📍 Campo Real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ec8cdc0c4597d47a8ad720942e4f5ac7.setIcon(icon_9d9a7e57cf0e4f09d7bbc1f00fde29e6);
+            
+    
+            var poly_line_bb1ea25cd200fc82898ea44b4c02e199 = L.polyline(
+                [[40.3097, -3.4487], [40.3392, -3.51]],
+                {"bubblingMouseEvents": true, "color": "#888", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#888", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var marker_b22d5d85b8760c6244d759d901c1c14f = L.marker(
+                [40.3392, -3.51],
+                {
+}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var icon_8eb685da3af079fd0c644157bbb89c8d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0a8bc435f657d544fab1963f5afe8faf = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a1bc9f10181c12cfb84509d98eed2e02 = $(`<div id="html_a1bc9f10181c12cfb84509d98eed2e02" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 220px;">         <h4 style="margin: 0; color: #333; font-size: 15px;">📍 Rivas-Vaciamadrid</h4>         <p style="margin: 4px 0; font-size: 12px;">📏 <b>~11 km</b> | ZONA 6</p>         <p style="margin: 4px 0; font-size: 14px; color: #d32f2f;">💰 <b>Envío: 10,00 €</b></p>         <div style="display: flex; gap: 6px; justify-content: center; margin-top: 8px;">             <a href="https://www.google.com/maps/dir/?api=1&origin=Plaza+Alegr%C3%ADa+6+Local+3+ESQUINA+FRANKYS+Arganda+del+Rey+Madrid&destination=Rivas-Vaciamadrid,+Madrid&travelmode=driving" target="_blank" style="background: #4285F4; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; font-weight: bold;">🗺️ Maps</a>             <a href="https://waze.com/ul?ll=40.3392,-3.51&navigate=yes" target="_blank" style="background: #05BE70; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; font-weight: bold;">🚗 Waze</a>         </div>     </div>     </div>`)[0];
+                popup_0a8bc435f657d544fab1963f5afe8faf.setContent(html_a1bc9f10181c12cfb84509d98eed2e02);
+            
+        
+
+        marker_b22d5d85b8760c6244d759d901c1c14f.bindPopup(popup_0a8bc435f657d544fab1963f5afe8faf)
+        ;
+
+        
+    
+    
+            marker_b22d5d85b8760c6244d759d901c1c14f.bindTooltip(
+                `<div>
+                     📍 Rivas-Vaciamadrid
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b22d5d85b8760c6244d759d901c1c14f.setIcon(icon_8eb685da3af079fd0c644157bbb89c8d);
+            
+    
+            var poly_line_a4484e6ba4abac9e31847216e00fa12c = L.polyline(
+                [[40.3097, -3.4487], [40.3833, -3.4833]],
+                {"bubblingMouseEvents": true, "color": "#888", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#888", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var marker_eb9951462f6839155287e35a68163c1c = L.marker(
+                [40.3833, -3.4833],
+                {
+}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var icon_b48136290deecfb58b970b72bf64960f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f6a45ffddbc52e0ccd87c59691aad5ea = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c73cdc53f9b62517abe8ca1712d86052 = $(`<div id="html_c73cdc53f9b62517abe8ca1712d86052" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 220px;">         <h4 style="margin: 0; color: #333; font-size: 15px;">📍 Mejorada del Campo</h4>         <p style="margin: 4px 0; font-size: 12px;">📏 <b>~10 km</b> | ZONA 5</p>         <p style="margin: 4px 0; font-size: 14px; color: #d32f2f;">💰 <b>Envío: 9,00 €</b></p>         <div style="display: flex; gap: 6px; justify-content: center; margin-top: 8px;">             <a href="https://www.google.com/maps/dir/?api=1&origin=Plaza+Alegr%C3%ADa+6+Local+3+ESQUINA+FRANKYS+Arganda+del+Rey+Madrid&destination=Mejorada+del+Campo,+Madrid&travelmode=driving" target="_blank" style="background: #4285F4; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; font-weight: bold;">🗺️ Maps</a>             <a href="https://waze.com/ul?ll=40.3833,-3.4833&navigate=yes" target="_blank" style="background: #05BE70; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 11px; font-weight: bold;">🚗 Waze</a>         </div>     </div>     </div>`)[0];
+                popup_f6a45ffddbc52e0ccd87c59691aad5ea.setContent(html_c73cdc53f9b62517abe8ca1712d86052);
+            
+        
+
+        marker_eb9951462f6839155287e35a68163c1c.bindPopup(popup_f6a45ffddbc52e0ccd87c59691aad5ea)
+        ;
+
+        
+    
+    
+            marker_eb9951462f6839155287e35a68163c1c.bindTooltip(
+                `<div>
+                     📍 Mejorada del Campo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eb9951462f6839155287e35a68163c1c.setIcon(icon_b48136290deecfb58b970b72bf64960f);
+            
+    
+
+            var geocoderOpts_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661 = {
+  "collapsed": true,
+  "position": "topright",
+  "defaultMarkGeocode": true,
+  "zoom": 11,
+  "provider": "nominatim",
+  "providerOptions": {
+},
+};
+
+            // note: geocoder name should start with lowercase
+            var geocoderName_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661 = geocoderOpts_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661["provider"];
+
+            var customGeocoder_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661 = L.Control.Geocoder[ geocoderName_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661 ](
+                geocoderOpts_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661['providerOptions']
+            );
+            geocoderOpts_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661["geocoder"] = customGeocoder_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661;
+
+            L.Control.geocoder(
+                geocoderOpts_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661
+            ).on('markgeocode', function(e) {
+                var zoom = geocoderOpts_geocoder_cf5f71b9cc9e9f0381ebda8ff00b9661['zoom'] || map_89ec4d4add7e715f726d7a4e28eb8e57.getZoom();
+                map_89ec4d4add7e715f726d7a4e28eb8e57.setView(e.geocode.center, zoom);
+            }).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topright",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+        
+    
+            var layer_control_91dc606444b0538f7696d2c5bf51f5c0_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_f665cf7b69a598f4730df92ecbb94d0a,
+                    "OpenStreetMap" : tile_layer_f8062a3881ef5140fb8c4607b8064d12,
+                    "Mapa Oscuro" : tile_layer_695b2b1837c60526d126fd57caa54b0b,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_91dc606444b0538f7696d2c5bf51f5c0 = L.control.layers(
+                layer_control_91dc606444b0538f7696d2c5bf51f5c0_layers.base_layers,
+                layer_control_91dc606444b0538f7696d2c5bf51f5c0_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_89ec4d4add7e715f726d7a4e28eb8e57);
+
+        
+</script>
+<script>
+    var map = map_89ec4d4add7e715f726d7a4e28eb8e57;
+</script>
+<div id="legend-container" style="position: fixed; bottom: 20px; left: 10px; width: 240px; background: rgba(255,255,255,0.97); border: 2px solid #444; border-radius: 10px; font-family: Arial; box-shadow: 3px 3px 10px rgba(0,0,0,0.3); z-index: 9999; overflow: hidden;">
+    <div id="legend-header" onclick="toggleLegend()" style="padding: 10px 14px; cursor: pointer; background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%); border-radius: 8px 8px 0 0; display: flex; justify-content: space-between; align-items: center;">
+        <div style="color: white; font-weight: bold; font-size: 13px;">🍔 ESQUINA FRANKYS</div>
+        <div id="toggle-icon" style="color: white; font-size: 16px; font-weight: bold;">−</div>
+    </div>
+    <div id="legend-content" style="padding: 10px 14px;">
+        <p style="margin: 0 0 4px 0; font-size: 10px; text-align: center; color: #555;"><b>Plaza de la Alegría, 6, Local 3</b><br>28500 Arganda del Rey</p>
+        <p style="margin: 0 0 6px 0; font-size: 10px; text-align: center; color: #4285F4;">📞 918 74 76 47</p>
+        <hr style="margin: 6px 0; border-color: #ccc;">
+        <h5 style="margin: 0 0 6px 0; text-align: center; font-size: 11px; color: #333;">💰 ZONAS Y PRECIOS</h5>
+        <div style="font-size: 10.5px; line-height: 1.7; color: #333;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span><span style="display:inline-block;width:12px;height:12px;background:#00c853;opacity:0.8;border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #888;"></span>0-2 km</span><span style="font-weight:bold;color:#d32f2f;">4,00€</span></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span><span style="display:inline-block;width:12px;height:12px;background:#fbc02d;opacity:0.8;border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #888;"></span>2-4 km</span><span style="font-weight:bold;color:#d32f2f;">5,00€</span></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span><span style="display:inline-block;width:12px;height:12px;background:#f57c00;opacity:0.8;border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #888;"></span>4-6 km</span><span style="font-weight:bold;color:#d32f2f;">6,00€</span></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span><span style="display:inline-block;width:12px;height:12px;background:#e64a19;opacity:0.8;border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #888;"></span>6-8 km</span><span style="font-weight:bold;color:#d32f2f;">7,50€</span></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span><span style="display:inline-block;width:12px;height:12px;background:#d32f2f;opacity:0.8;border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #888;"></span>8-10 km</span><span style="font-weight:bold;color:#d32f2f;">9,00€</span></div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;"><span><span style="display:inline-block;width:12px;height:12px;background:#7b1fa2;opacity:0.8;border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid #888;"></span>10-11 km</span><span style="font-weight:bold;color:#d32f2f;">10,00€</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var legendExpanded = true;
+    function toggleLegend() {
+        var content = document.getElementById('legend-content');
+        var icon = document.getElementById('toggle-icon');
+        if (legendExpanded) {
+            content.style.display = 'none';
+            icon.innerHTML = '+';
+        } else {
+            content.style.display = 'block';
+            icon.innerHTML = '−';
+        }
+        legendExpanded = !legendExpanded;
+    }
+</script>
+<script>
+(function() {
+    'use strict';
+
+    var frankysLat = 40.3097;
+    var frankysLon = -3.4487;
+    var frankysDir = "Plaza+Alegr%C3%ADa+6+Local+3+ESQUINA+FRANKYS+Arganda+del+Rey+Madrid";
+
+    // Usar OSRM para distancia real por carretera
+    function calcularRutaReal(lat1, lon1, lat2, lon2, callback) {
+        var url = 'https://router.project-osrm.org/route/v1/driving/' + 
+                  lon1 + ',' + lat1 + ';' + lon2 + ',' + lat2 + 
+                  '?overview=false&alternatives=false&steps=false';
+
+        fetch(url)
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                if (data.routes && data.routes.length > 0) {
+                    var route = data.routes[0];
+                    var distanciaKm = (route.distance / 1000).toFixed(2);
+                    var tiempoMin = Math.round(route.duration / 60);
+                    callback({ distancia: distanciaKm, tiempo: tiempoMin, ok: true });
+                } else {
+                    // Fallback a línea recta si OSRM falla
+                    var dist = calcularDistanciaLineaRecta(lat1, lon1, lat2, lon2);
+                    var tiempo = calcularTiempoEstimado(parseFloat(dist));
+                    callback({ distancia: dist, tiempo: tiempo, ok: false });
+                }
+            })
+            .catch(function() {
+                var dist = calcularDistanciaLineaRecta(lat1, lon1, lat2, lon2);
+                var tiempo = calcularTiempoEstimado(parseFloat(dist));
+                callback({ distancia: dist, tiempo: tiempo, ok: false });
+            });
+    }
+
+    // Distancia en línea recta (fallback)
+    function calcularDistanciaLineaRecta(lat1, lon1, lat2, lon2) {
+        var R = 6371;
+        var dLat = (lat2 - lat1) * Math.PI / 180;
+        var dLon = (lon2 - lon1) * Math.PI / 180;
+        var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+        var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        return (R * c).toFixed(2);
+    }
+
+    function calcularTiempoEstimado(distanciaKm) {
+        var minutos = Math.round((distanciaKm / 30) * 60);
+        if (minutos < 1) minutos = 1;
+        return minutos;
+    }
+
+    // Crear botón de medidor
+    var medidorBtn = document.createElement('div');
+    medidorBtn.id = 'medidor-btn';
+    medidorBtn.style.cssText = 'position:fixed;top:80px;left:10px;z-index:9999;background:#d32f2f;color:white;padding:10px 14px;border-radius:8px;font-family:Arial;font-size:13px;font-weight:bold;cursor:pointer;box-shadow:2px 2px 8px rgba(0,0,0,0.3);border:2px solid white;';
+    medidorBtn.innerHTML = '📏 MEDIR DISTANCIA';
+    document.body.appendChild(medidorBtn);
+
+    // Panel de resultados
+    var resultadoPanel = document.createElement('div');
+    resultadoPanel.id = 'medidor-resultado';
+    resultadoPanel.style.cssText = 'position:fixed;top:130px;left:10px;width:280px;z-index:9998;background:white;border:2px solid #d32f2f;border-radius:10px;padding:12px;font-family:Arial;font-size:12px;box-shadow:3px 3px 10px rgba(0,0,0,0.3);display:none;';
+    resultadoPanel.innerHTML = 
+        '<div style="font-weight:bold;color:#d32f2f;font-size:14px;margin-bottom:6px;">🚗 RUTA EN COCHE</div>' +
+        '<div style="font-size:11px;color:#666;margin-bottom:8px;">Desde: <b>Plaza de la Alegría, 6, Local 3</b></div>' +
+        '<div id="mr-destino" style="font-size:11px;color:#666;margin-bottom:8px;">Hasta: <b>--</b></div>' +
+        '<div style="background:#f5f5f5;padding:10px;border-radius:6px;text-align:center;margin:6px 0;">' +
+        '<div style="display:flex;justify-content:space-around;">' +
+        '<div>' +
+        '<div style="color:#666;font-size:10px;">Distancia</div>' +
+        '<div id="mr-dist" style="font-size:20px;font-weight:bold;color:#d32f2f;">-- km</div>' +
+        '</div>' +
+        '<div>' +
+        '<div style="color:#666;font-size:10px;">Tiempo</div>' +
+        '<div id="mr-tiempo" style="font-size:20px;font-weight:bold;color:#2e7d32;">-- min</div>' +
+        '</div>' +
+        '</div>' +
+        '</div>' +
+        '<div id="mr-aviso" style="font-size:10px;color:#888;text-align:center;margin:4px 0;display:none;">(Ruta aproximada por carretera)</div>' +
+        '<div id="mr-fallback" style="font-size:10px;color:#f57c00;text-align:center;margin:4px 0;display:none;">⚠️ Distancia en línea recta (sin datos de carretera)</div>' +
+        '<a id="mr-gmaps" href="#" target="_blank" style="display:block;background:#4285F4;color:#fff;text-align:center;padding:8px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:12px;margin-top:6px;">🗺️ Ver en Google Maps</a>' +
+        '<a id="mr-waze" href="#" target="_blank" style="display:block;background:#05BE70;color:#fff;text-align:center;padding:8px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:12px;margin-top:4px;">🚗 Ver en Waze</a>' +
+        '<div style="margin-top:8px;text-align:center;">' +
+        '<button id="mr-cerrar" style="background:#666;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:11px;">Cerrar</button>' +
+        '<button id="mr-nueva" style="background:#d32f2f;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:11px;margin-left:4px;">Nueva medición</button>' +
+        '</div>';
+    document.body.appendChild(resultadoPanel);
+
+    // Estado del medidor
+    var medidorActivo = false;
+    var puntoOrigen = null;
+    var markerOrigen = null;
+    var markerDestino = null;
+    var lineaRuta = null;
+    var rutaPolyline = null;
+
+    // Función para obtener dirección aproximada desde coordenadas
+    function obtenerDireccion(lat, lng, callback) {
+        var url = 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&zoom=18&addressdetails=1';
+        fetch(url)
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                var direccion = data.display_name || 'Ubicación seleccionada';
+                var partes = direccion.split(',');
+                if (partes.length > 3) {
+                    direccion = partes.slice(0, 3).join(',');
+                }
+                callback(direccion);
+            })
+            .catch(function() {
+                callback('Ubicación seleccionada');
+            });
+    }
+
+    function limpiarMarcadores() {
+        if (markerOrigen) { map.removeLayer(markerOrigen); markerOrigen = null; }
+        if (markerDestino) { map.removeLayer(markerDestino); markerDestino = null; }
+        if (lineaRuta) { map.removeLayer(lineaRuta); lineaRuta = null; }
+        if (rutaPolyline) { map.removeLayer(rutaPolyline); rutaPolyline = null; }
+    }
+
+    // Activar/desactivar medidor
+    medidorBtn.addEventListener('click', function() {
+        if (!medidorActivo) {
+            medidorActivo = true;
+            medidorBtn.style.background = '#2e7d32';
+            medidorBtn.innerHTML = '📍 CLICK EN EL DESTINO';
+            puntoOrigen = null;
+            limpiarMarcadores();
+
+            puntoOrigen = [frankysLat, frankysLon];
+            markerOrigen = L.marker(puntoOrigen, {
+                icon: L.divIcon({
+                    className: 'custom-marker',
+                    html: '<div style="background:#d32f2f;color:white;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:bold;border:2px solid white;box-shadow:2px 2px 4px rgba(0,0,0,0.3);">🍔 ORIGEN</div>',
+                    iconSize: [80, 30],
+                    iconAnchor: [40, 15]
+                })
+            }).addTo(map);
+
+        } else {
+            medidorActivo = false;
+            medidorBtn.style.background = '#d32f2f';
+            medidorBtn.innerHTML = '📏 MEDIR DISTANCIA';
+            limpiarMarcadores();
+        }
+    });
+
+    // Click en el mapa para medir
+    map.on('click', function(e) {
+        if (!medidorActivo || !puntoOrigen) return;
+
+        var destino = [e.latlng.lat, e.latlng.lng];
+
+        // Eliminar marcador destino anterior si existe
+        if (markerDestino) { map.removeLayer(markerDestino); }
+        if (lineaRuta) { map.removeLayer(lineaRuta); }
+        if (rutaPolyline) { map.removeLayer(rutaPolyline); }
+
+        // Mostrar indicador de carga
+        document.getElementById('mr-dist').textContent = '...';
+        document.getElementById('mr-tiempo').textContent = '...';
+        document.getElementById('mr-destino').innerHTML = 'Hasta: <b>Calculando ruta...</b>';
+        resultadoPanel.style.display = 'block';
+
+        // Crear marcador destino
+        markerDestino = L.marker(destino, {
+            icon: L.divIcon({
+                className: 'custom-marker',
+                html: '<div style="background:#4285F4;color:white;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:bold;border:2px solid white;box-shadow:2px 2px 4px rgba(0,0,0,0.3);">📍 DESTINO</div>',
+                iconSize: [80, 30],
+                iconAnchor: [40, 15]
+            })
+        }).addTo(map);
+
+        // Línea de referencia (línea recta punteada, más discreta)
+        lineaRuta = L.polyline([puntoOrigen, destino], {
+            color: '#aaa',
+            weight: 2,
+            opacity: 0.4,
+            dashArray: '5, 10'
+        }).addTo(map);
+
+        // Calcular ruta real por carretera
+        calcularRutaReal(frankysLat, frankysLon, destino[0], destino[1], function(resultado) {
+            document.getElementById('mr-dist').textContent = resultado.distancia + ' km';
+            document.getElementById('mr-tiempo').textContent = resultado.tiempo + ' min';
+
+            if (resultado.ok) {
+                document.getElementById('mr-aviso').style.display = 'block';
+                document.getElementById('mr-fallback').style.display = 'none';
+            } else {
+                document.getElementById('mr-aviso').style.display = 'none';
+                document.getElementById('mr-fallback').style.display = 'block';
+            }
+        });
+
+        // Obtener dirección del destino
+        obtenerDireccion(destino[0], destino[1], function(direccion) {
+            document.getElementById('mr-destino').innerHTML = 'Hasta: <b>' + direccion + '</b>';
+        });
+
+        // Enlaces a Google Maps y Waze
+        var gmapsUrl = 'https://www.google.com/maps/dir/?api=1&origin=' + frankysDir + '&destination=' + destino[0] + ',' + destino[1] + '&travelmode=driving';
+        document.getElementById('mr-gmaps').href = gmapsUrl;
+
+        var wazeUrl = 'https://waze.com/ul?ll=' + destino[0] + ',' + destino[1] + '&navigate=yes';
+        document.getElementById('mr-waze').href = wazeUrl;
+
+        // Resetear botón
+        medidorActivo = false;
+        medidorBtn.style.background = '#d32f2f';
+        medidorBtn.innerHTML = '📏 MEDIR DISTANCIA';
+    });
+
+    // Botón cerrar
+    document.getElementById('mr-cerrar').addEventListener('click', function() {
+        resultadoPanel.style.display = 'none';
+        limpiarMarcadores();
+    });
+
+    // Botón nueva medición
+    document.getElementById('mr-nueva').addEventListener('click', function() {
+        resultadoPanel.style.display = 'none';
+        limpiarMarcadores();
+        medidorBtn.click();
+    });
+
+})();
+</script>cript>
+<script>
+(function() {
+    'use strict';
+
+    function calcularDistancia(lat1, lon1, lat2, lon2) {
+        var R = 6371;
+        var dLat = (lat2 - lat1) * Math.PI / 180;
+        var dLon = (lon2 - lon1) * Math.PI / 180;
+        var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+        var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        return (R * c).toFixed(1);
+    }
+
+    function calcularTiempo(distanciaKm) {
+        var minutos = Math.round((distanciaKm / 30) * 60);
+        if (minutos < 1) minutos = 1;
+        return minutos;
+    }
+
+    var frankysLat = 40.3097;
+    var frankysLon = -3.4487;
+    var frankysDir = "Plaza+Alegr%C3%ADa+6+Local+3+ESQUINA+FRANKYS+Arganda+del+Rey+Madrid";
+
+    var panel = document.createElement('div');
+    panel.id = 'frankys-panel';
+    panel.style.cssText = 'position:fixed;top:80px;right:10px;width:250px;background:#fff;border:2px solid #d32f2f;border-radius:8px;padding:10px;font-family:Arial;font-size:11px;box-shadow:2px 2px 8px rgba(0,0,0,0.2);z-index:9998;display:none;';
+    panel.innerHTML = '<div style="font-weight:bold;color:#d32f2f;font-size:13px;margin-bottom:4px;">🍔 ESQUINA FRANKYS</div>' +
+        '<div style="font-size:10px;color:#666;margin-bottom:6px;">Desde: <b>Plaza de la Alegría, 6, Local 3</b></div>' +
+        '<div style="background:#f5f5f5;padding:8px;border-radius:4px;text-align:center;margin:4px 0;">' +
+        '<div style="display:flex;justify-content:space-around;">' +
+        '<div><div style="color:#666;font-size:10px;">Distancia</div><div id="fp-dist" style="font-size:16px;font-weight:bold;color:#d32f2f;">-- km</div></div>' +
+        '<div><div style="color:#666;font-size:10px;">Tiempo</div><div id="fp-tiempo" style="font-size:16px;font-weight:bold;color:#2e7d32;">-- min</div></div>' +
+        '</div></div>' +
+        '<a id="fp-gmaps" href="#" target="_blank" style="display:block;background:#4285F4;color:#fff;text-align:center;padding:6px;border-radius:4px;text-decoration:none;font-weight:bold;font-size:11px;margin-top:4px;">🗺️ Google Maps</a>' +
+        '<a id="fp-waze" href="#" target="_blank" style="display:block;background:#05BE70;color:#fff;text-align:center;padding:6px;border-radius:4px;text-decoration:none;font-weight:bold;font-size:11px;margin-top:4px;">🚗 Waze</a>';
+    document.body.appendChild(panel);
+
+    var checkInterval = setInterval(function() {
+        var popups = document.querySelectorAll('.leaflet-popup-content');
+        for (var i = 0; i < popups.length; i++) {
+            var popup = popups[i];
+            if (popup.getAttribute('data-frankys')) continue;
+
+            var text = popup.innerHTML;
+            var latMatch = text.match(/Lat:\s*([\d\.]+)/);
+            var lngMatch = text.match(/Lng:\s*([\-\d\.]+)/);
+
+            if (latMatch && lngMatch) {
+                var destLat = parseFloat(latMatch[1]);
+                var destLng = parseFloat(lngMatch[1]);
+                var dist = calcularDistancia(frankysLat, frankysLon, destLat, destLng);
+                var tiempo = calcularTiempo(parseFloat(dist));
+
+                document.getElementById('fp-dist').textContent = dist + ' km';
+                document.getElementById('fp-tiempo').textContent = tiempo + ' min';
+                document.getElementById('fp-gmaps').href = 'https://www.google.com/maps/dir/?api=1&origin=' + frankysDir + '&destination=' + destLat + ',' + destLng + '&travelmode=driving';
+                document.getElementById('fp-waze').href = 'https://waze.com/ul?ll=' + destLat + ',' + destLng + '&navigate=yes';
+
+                panel.style.display = 'block';
+                popup.setAttribute('data-frankys', '1');
+
+                var div = document.createElement('div');
+                div.style.cssText = 'margin-top:6px;padding:6px;background:#e8f5e9;border-radius:4px;border:1px solid #4caf50;text-align:center;font-size:11px;';
+                div.innerHTML = '<div style="color:#2e7d32;font-weight:bold;">📍 Distancia desde Esquina Frankys</div>' +
+                    '<div style="font-size:14px;font-weight:bold;color:#d32f2f;">' + dist + ' km | ' + tiempo + ' min</div>';
+                popup.appendChild(div);
+            }
+        }
+    }, 500);
+
+    setTimeout(function() { clearInterval(checkInterval); }, 30000);
+
+})();
+</script>
+</body>
+</html>
